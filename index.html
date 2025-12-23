@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gala 8° Básico 2025</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600&display=swap');
+
+body {
+  background: radial-gradient(circle at top, #1a1a1a 0%, #000 70%);
+  color: #f5f5f5;
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding-bottom: 40px;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 30px;
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2em;
+  color: #d4af37;
+  letter-spacing: 1px;
+}
+
+.sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.2em;
+  color: #ccc;
+  margin-bottom: 40px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8em;
+  margin-bottom: 20px;
+}
+
+.contenedor-principal {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.columna {
+  flex: 1;
+}
+
+.imagen-centro {
+  flex: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagen-centro img {
+  width: 220px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.9);
+}
+
+.grid-vertical {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 360px;
+  margin: auto;
+}
+
+.card {
+  padding: 18px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: all 0.25s ease;
+  font-size: 0.95em;
+  font-weight: 600;
+  line-height: 1.3em;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+.card:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.reina {
+  background: linear-gradient(145deg, #7a223f, #4a1226);
+}
+
+.rey {
+  background: linear-gradient(145deg, #244d73, #142a3f);
+}
+
+.selected {
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 18px rgba(212,175,55,0.9);
+}
+
+button {
+  margin: 40px 10px 20px;
+  padding: 14px 50px;
+  font-size: 1em;
+  font-weight: 600;
+  background: linear-gradient(145deg, #d4af37, #b8962e);
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.admin {
+  background: transparent;
+  color: #888;
+  font-size: 0.75em;
+  box-shadow: none;
+}
+
+#mensaje {
+  margin-top: 10px;
+  color: #d4af37;
+  font-weight: 600;
+}
+
+#resultados {
+  margin-top: 30px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2em;
+}
+</style>
+</head>
+
+<body>
+
+<h1>👑 Gala 8° Básico 2025 👑</h1>
+<p class="sub">Votación Rey y Reina</p>
+
+<div class="contenedor-principal">
+
+  <div class="columna">
+    <h2>Reinas</h2>
+    <div class="grid-vertical" id="reinas"></div>
+  </div>
+
+  <div class="imagen-centro">
+    <img src="https://m.media-amazon.com/images/I/61EzkgyAiaL._AC_SL1000_.jpg" alt="Gala">
+  </div>
+
+  <div class="columna">
+    <h2>Reyes</h2>
+    <div class="grid-vertical" id="reyes"></div>
+  </div>
+
+</div>
+
+<button onclick="votar()">Confirmar voto</button>
+<p id="mensaje"></p>
+
+<button class="admin" onclick="mostrarResultados()">Ver resultados</button>
+<div id="resultados"></div>
+
+<script>
+const reinas = [
+"PAULINA VARELA ARAYA","SOFÍA PARRA BURGOS","MARTINA VIVANCO INOSTROZA",
+"VALENTINA FIGUEROA NAMONCURA","ANTONELLA NEIRA PERALTA","NOEMÍ JELDRES ORTÍZ",
+"CARLA ARAYA VALENZUELA","LAURA FÍAZ HORMAZÁBAL","ANTONELLA CONTRERAS QUILODRÁN",
+"DOMINIQUE CANALES AMAYA","CATALINA CASTILLO CORTÉS","FLORENCIA FIERRO OGALDE",
+"FLORENCIA MARIHUÉN IRRIBARRA","AMY MONROY SILVA","SOFÍA CONTRERAS GUERRA",
+"BELÉN CRUZ ZAMBRANO"
+];
+
+const reyes = [
+"ANTONIO GUTIÉRREZ GUTIÉRREZ","GABRIEL ESTRADA GAJARDO","MAGDIEL FIGUEROA CASTILLO",
+"BENJAMÍN DÍAZ CIFUENTES","MÁXIMO ZUÑIGA MARÍN","PEDRO SILVA MANRÍQUEZ",
+"IVAN PARRA GALLARDO","EMANUEL CARRILLO SIERRA","JULIO CARRIEL SALAS",
+"JUAN PABLO CONCHA MATAMALA","BENJAMÍN REYES SÁEZ","MARTÍN HENRÍQUEZ VILLEGAS",
+"MARCELO CARIPÁN ÁLVAREZ","ALFONSO MORALES FIERRO","MATÍAS OPAZO RIVAS",
+"EMILIO SÁEZ HUENCHUMÁN","BENJAMÍN CARRASCO MEDINA","SIMÓN FIGUEROA CÁRCAMO",
+"CARLOS MUÑOZ OÑATE","AGUSTÍN OCHAR GARCÉS"
+];
+
+let selReina=null, selRey=null;
+
+function crear(lista,id,clase){
+  const c=document.getElementById(id);
+  lista.forEach(n=>{
+    const d=document.createElement("div");
+    d.className=`card ${clase}`;
+    d.innerText=n;
+    d.onclick=()=>seleccionar(d,n,clase);
+    c.appendChild(d);
+  });
+}
+
+function seleccionar(div,n,t){
+  document.querySelectorAll(`.${t}`).forEach(x=>x.classList.remove("selected"));
+  div.classList.add("selected");
+  t==="reina"?selReina=n:selRey=n;
+}
+
+function votar(){
+  if(!selReina||!selRey){
+    mensaje.innerText="Debes seleccionar una Reina y un Rey.";
+    return;
+  }
+  let v=JSON.parse(localStorage.getItem("votosGala"))||{reinas:{},reyes:{}};
+  v.reinas[selReina]=(v.reinas[selReina]||0)+1;
+  v.reyes[selRey]=(v.reyes[selRey]||0)+1;
+  localStorage.setItem("votosGala",JSON.stringify(v));
+  mensaje.innerText="✔️ Voto registrado correctamente";
+  document.querySelectorAll(".selected").forEach(x=>x.classList.remove("selected"));
+  selReina=selRey=null;
+}
+
+function mostrarResultados(){
+  if(prompt("Ingrese clave:")!=="200885")return;
+  const v=JSON.parse(localStorage.getItem("votosGala"));
+  if(!v)return;
+  let r="",rv=0,k="",kv=0;
+  for(let n in v.reinas) if(v.reinas[n]>rv){rv=v.reinas[n];r=n;}
+  for(let n in v.reyes) if(v.reyes[n]>kv){kv=v.reyes[n];k=n;}
+  resultados.innerHTML=`<h2>🏆 Ganadores</h2>
+  <p>👑 Reina:<br><strong>${r}</strong><br>(${rv} votos)</p>
+  <p>🤴 Rey:<br><strong>${k}</strong><br>(${kv} votos)</p>`;
+}
+
+crear(reinas,"reinas","reina");
+crear(reyes,"reyes","rey");
+</script>
+
+</body>
+</html>
+
+
+
